@@ -1,5 +1,18 @@
+# dependencies
 node_modules/
-.next/
+
+# build output
 dist/
-build/
+dist-ssr/
+
+# logs
 *.log
+npm-debug.log*
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.local
+.next/
+build/
