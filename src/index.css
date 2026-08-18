@@ -1,1 +1,174 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-ink: #0b0d10;
+  --color-ink-2: #16191f;
+  --color-paper: #edeff2;
+  --color-steel: #0762c8;
+  --color-brand: #fe5000;
+  --color-brand-dark: #d64300;
+  --color-hi: #ffb800;
+  --color-line: #d3d8df;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #fe5000;
+  color: #fff;
+}
+
+/* ---------- жёсткие тени (как утилиты — чтобы работали с hover:) ---------- */
+@utility shadow-press {
+  box-shadow: 7px 7px 0 0 #0b0d10;
+}
+@utility shadow-press-sm {
+  box-shadow: 4px 4px 0 0 #0b0d10;
+}
+@utility shadow-press-brand {
+  box-shadow: 7px 7px 0 0 #fe5000;
+}
+
+/* ---------- фоновые слои ---------- */
+@utility bg-blueprint {
+  background-image:
+    linear-gradient(rgba(7, 98, 200, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(7, 98, 200, 0.055) 1px, transparent 1px),
+    linear-gradient(rgba(11, 13, 16, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 13, 16, 0.028) 1px, transparent 1px);
+  background-size:
+    160px 160px,
+    160px 160px,
+    32px 32px,
+    32px 32px;
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(rgba(11, 13, 16, 0.14) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+@utility caution {
+  background-image: repeating-linear-gradient(-45deg, #0b0d10 0 14px, #ffb800 14px 28px);
+}
+
+@utility caution-thin {
+  background-image: repeating-linear-gradient(-45deg, #0b0d10 0 8px, #ffb800 8px 16px);
+}
+
+/* ---------- keyframes ---------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@utility animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+
+@keyframes ledblink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0.15; }
+}
+@utility animate-led {
+  animation: ledblink 1.4s steps(1) infinite;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@utility animate-spin-slow {
+  animation: spin-slow 14s linear infinite;
+}
+@utility animate-spin-slower {
+  animation: spin-slow 90s linear infinite;
+}
+@utility animate-spin-reverse {
+  animation: spin-slow 60s linear infinite reverse;
+}
+
+@keyframes tickflap {
+  0% { transform: rotate(0deg); }
+  40% { transform: rotate(14deg); }
+  100% { transform: rotate(0deg); }
+}
+@utility pointer-ticking {
+  animation: tickflap 0.18s linear infinite;
+  transform-origin: 50% 12%;
+}
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: translateY(26px) scale(0.94); }
+  60% { opacity: 1; transform: translateY(-5px) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@utility animate-pop {
+  animation: pop-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes stamp-in {
+  0% { opacity: 0; transform: scale(1.9) rotate(-14deg); }
+  70% { opacity: 1; transform: scale(0.95) rotate(-8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+}
+@utility animate-stamp {
+  animation: stamp-in 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.1) both;
+}
+
+@keyframes scanline {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(520%); }
+}
+@utility animate-scan {
+  animation: scanline 5.2s linear 1 both;
+}
+
+@keyframes blink-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@utility animate-caret {
+  animation: blink-caret 1s steps(1) infinite;
+}
+
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+@utility animate-shake {
+  animation: shake-x 0.35s ease-in-out both;
+}
+
+/* ---------- scroll reveal ---------- */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@utility is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* пунктирная линия-конвейер */
+@utility dash-conveyor {
+  background-image: repeating-linear-gradient(90deg, #0b0d10 0 12px, transparent 12px 22px);
+  height: 3px;
+}
