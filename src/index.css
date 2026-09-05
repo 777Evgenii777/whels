@@ -154,6 +154,14 @@ body {
   animation: shake-x 0.35s ease-in-out both;
 }
 
+@keyframes breathe {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.02); }
+}
+@utility animate-breathe {
+  animation: breathe 2.6s ease-in-out infinite;
+}
+
 /* ---------- scroll reveal ---------- */
 @utility reveal {
   opacity: 0;
